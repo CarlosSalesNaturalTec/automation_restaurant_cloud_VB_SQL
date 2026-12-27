@@ -1,6 +1,6 @@
 # Arquitetura: decisões e propostas
 
-Documento técnico, separado do PRD. **Definido** = pedido pelo responsável. **Proposto** = recomendação a validar.
+Documento técnico, separado do PRD. **Definido** = pedido pelo responsável. **Aprovado** = recomendação aceita em 27/12/2026.
 
 | Tema | Escolha | Situação |
 |---|---|---|
@@ -9,13 +9,15 @@ Documento técnico, separado do PRD. **Definido** = pedido pelo responsável. **
 | Clientes | Vários estabelecimentos no mesmo sistema | Definido |
 | Integrações | Nenhuma | Definido |
 | Impressoras | Térmicas não fiscais Daruma e Elgin, só com computador | Definido |
-| Servidor | Cloud Run, mínimo 0 e limite máximo de instâncias | Proposto |
-| Páginas | Firebase Hosting; aplicação web instalável no celular (PWA) | Proposto |
-| Dados | Firestore | Proposto |
-| Login da equipe | Firebase Authentication | Proposto |
-| Imagens do cardápio | Cloud Storage | Proposto |
+| Servidor | Cloud Run, mínimo 0 e limite máximo de instâncias | Aprovado |
+| Páginas | Firebase Hosting; aplicação web instalável no celular (PWA) | Aprovado |
+| Dados | Firestore | Aprovado |
+| Login da equipe | Firebase Authentication | Aprovado |
+| Região | São Paulo (`southamerica-east1`) | A validar |
+| Envio do código por e-mail | Serviço de envio a escolher; única exceção a "sem integrações" | A validar |
+| Imagens do cardápio | Cloud Storage | Aprovado |
 
-## Endereços (proposto)
+## Endereços
 - `/` apresentação do produto e formulário de aquisição
 - `/{estabelecimento}` página do consumidor, destino do QR-code
 - `/{estabelecimento}/mesa/{código}` a mesma página, com a mesa identificada
@@ -34,10 +36,11 @@ Caminhos no mesmo domínio dispensam configurar um subdomínio por cliente. Rese
 Firestore atende melhor a prioridade de custo. O preço é modelar os relatórios com antecedência. Regras financeiras passam pelo servidor, em transações, com valores em centavos inteiros.
 
 ## Impressão
-Proposta inicial: imprimir pelo navegador usando o driver da impressora no computador, com modelo de 80 mm. Não exige instalar programa próprio e serve às duas marcas. Se for preciso controlar guilhotina ou imprimir sem confirmação, avaliar o modo quiosque do Chrome ou um agente local. **Testar cedo em uma impressora de cada marca.**
+Imprimir pelo navegador usando o driver da impressora no computador, com modelo de 80 mm. Não exige instalar programa próprio e serve às duas marcas. Se for preciso controlar guilhotina ou imprimir sem confirmação, avaliar o modo quiosque do Chrome ou um agente local. **Testar cedo em uma impressora de cada marca.**
 
 ## Consequências a aceitar
 - Com mínimo 0, o primeiro acesso após ociosidade pode demorar alguns segundos. Páginas estáticas não sofrem esse efeito.
 - Isolamento entre estabelecimentos é requisito de segurança e precisa de testes automáticos.
 - Dados do consumidor exigem consentimento, finalidade e exclusão a pedido (LGPD).
 - Configurar alerta de orçamento desde o início.
+- Projeção de custo: `custo_operacao.md`.

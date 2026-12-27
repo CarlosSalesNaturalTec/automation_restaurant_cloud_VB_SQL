@@ -45,3 +45,6 @@ Oferecer a vários bares e restaurantes um sistema online de operação e de rel
 - Baixa e estorno de insumos respeitam a quantidade vendida ou excluída.
 - Caixa fechado não muda. Correções geram novo registro.
 - Transferir para mesa ocupada exige confirmação para juntar as contas.
+
+## 6. Complementos [S]
+Ver `respostas_cliente.md`: garçom sem smartphone com comanda de papel, praticidade com itens padrão e conteúdo do QR-code impresso.
