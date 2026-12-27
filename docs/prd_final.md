@@ -343,7 +343,7 @@ Bares e restaurantes de pequeno e médio porte controlam mesas, contas e caixa e
     * *Cenário 1:* resgate
       * **Dado** um brinde de 200 pontos e um consumidor com 250
       * **Quando** o operador confirma o resgate
-      * **Então** o saldo passa a 50, o brinde é lançado sem custo e o estoque é baixado
+      * **Então** o saldo passa a 50, o brinde é lançado sem custo e, a partir da Entrega 3, o estoque é baixado
     * *Cenário 2:* saldo insuficiente
       * **Dado** um consumidor com 150 pontos
       * **Quando** se tenta resgatar o brinde de 200
@@ -482,6 +482,7 @@ A equipe de produção acessa apenas a tela de pedidos. O administrador da plata
 * **RF19:** chamar garçom e pedir conta, um chamado pendente de cada tipo por mesa. (US 5.3)
 * **RF20:** cadastro opcional do consumidor, exclusivo de cada estabelecimento, com aceites separados para uso dos dados e para mensagens. (US 6.1, 6.5)
 * **RF21:** pontos sobre o consumo pago, sem gorjeta, arredondados para baixo. Conversão, validade e brindes definidos pelo gerente; padrão: 1 ponto por real e validade de 12 meses. (US 6.3, 6.4)
+* **RF27:** consulta de saldo, extrato e brindes com código por e-mail; sem e-mail, pela equipe. (US 6.2)
 * **RF22:** lista de aniversariantes e envio de mensagem pela equipe. (US 6.5)
 
 **Gestão**
